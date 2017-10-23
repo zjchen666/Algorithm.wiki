@@ -1,4 +1,5 @@
-1. 排序算法 (Permute)
+### 全排序算法 (Permute) ###
+   核心思想是交换，当前位置元素和之后的元素依次交换，并递归。
 ```python
     import copy
     class Solution:
