@@ -1,6 +1,4 @@
 1. 排序算法 (Permute)
-
-
     import copy
     class Solution:
     """
