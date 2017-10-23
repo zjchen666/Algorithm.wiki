@@ -1,4 +1,5 @@
 1. 排序算法 (Permute)
+‘’‘python
     import copy
     class Solution:
     """
@@ -35,3 +36,4 @@
 
     def switch(self, i, j, array):
         array[i], array[j] = array[j], array[i]
+’‘’
