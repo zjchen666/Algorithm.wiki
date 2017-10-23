@@ -24,6 +24,42 @@
             results.append(copy.copy(nums))
             return
         i = index
+        while i < len(nums):
+            self.switch(index, i, nums)
+            self.dfs(index+1, nums, results)
+            self.switch(i, index, nums)
+            i += 1
+
+    def switch(self, i, j, array):
+        array[i], array[j] = array[j], array[i]
+```
+### 全排序去重 ###
+   1. 每次递归调用都把已经交换过的元素添加到harsh table里， 如果已经存在，则不交换。
+   2. 递归调用时，index + 1， 而不是iterator + 1.
+```python
+    import copy
+    class Solution:
+    """
+    @param: nums: A list of integers.
+    @return: A list of permutations.
+    """
+    def permute(self, nums):
+        # write your code here
+        if nums is None:
+            return []
+        if nums == []:
+            return [[]]
+        nums.sort()
+        results = list()
+        self.dfs(0, nums, results)
+        return results
+        
+    def dfs(self, index, nums, results):
+        # 搜索到结尾，输出一个结果
+        if index == len(nums):
+            results.append(copy.copy(nums))
+            return
+        i = index
         marked = set()
         while i < len(nums):
             if nums[i] not in marked:
