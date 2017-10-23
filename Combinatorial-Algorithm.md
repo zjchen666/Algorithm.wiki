@@ -1,8 +1,8 @@
 1. 排序算法 (Permute)
 
 
-import copy
-class Solution:
+    import copy
+    class Solution:
     """
     @param: nums: A list of integers.
     @return: A list of permutations.
