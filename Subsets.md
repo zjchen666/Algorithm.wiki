@@ -1,4 +1,4 @@
-## 求子集 ##
+## 求子集(subset) ##
    1. 递归循环搜索。
    2. 使用deep copy输出结果。 
    3. 递归退出条件是到达最后一个元素。
@@ -26,7 +26,8 @@
            self.dfs(i+1, stack, nums, results)
            stack.pop()
            i += 1
-> ## SubsetII ##
+
+## 求子集去重（SubsetII） ##
    1. 在每次循环的时候去重.
    2. sort nums[] if necessary.
    3. 不要再循环外update marked[]. 
