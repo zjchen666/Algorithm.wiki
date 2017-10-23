@@ -26,6 +26,7 @@
            self.dfs(i+1, stack, nums, results)
            stack.pop()
            i += 1
+```
 
 ## 求子集去重（SubsetII） ##
    1. 在每次循环的时候去重.
