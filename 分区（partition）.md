@@ -1,5 +1,6 @@
 ## Palindrome ##
 ### 关键点 ###
+   + 如何判断 isPalindrome
    + python 截取字符串不包括上限：
      a = "abc"
      a[0:1] = "a"
