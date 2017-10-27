@@ -17,7 +17,15 @@ Return
     ["hit","hot","dot","dog","cog"],
     ["hit","hot","lot","log","cog"]
   ]
-
+## 思路 ##
+  把endWord加到word list里面，先用BFS建立树，扫到endWord就退出，再用DFS搜索所有能够到达endWord的路径。
+## 要点 ##
+  + 如果每个word都比较一遍的话，算法复杂度为：n^2*w(word lenght).会超时TLE。见code I
+  + 可用26个字母循环替换的方法优化算法。 算法复杂度为25*n*w。
+  + 把wordlist 换成 hashset，不然会超时。
+  + 每个word要在当前level扫描完成一起加入marked list。而不能找到一个加一个，这样的话同级的节点就不能添加。
+  + 向queue添加的时候要判断是否有重，否侧会死循环。
+   
 ```python
 import copy
 class Solution:
