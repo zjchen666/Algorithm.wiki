@@ -25,7 +25,14 @@ Return
   + 把wordlist 换成 hashset，不然会超时。
   + 每个word要在当前level扫描完成一起加入marked list。而不能找到一个加一个，这样的话同级的节点就不能添加。
   + 向queue添加的时候要判断是否有重，否侧会死循环。
-   
+  + 为什么BFS时候不需要判断level？ 因为最先到达endWord的路径会自动破坏其他更长的路径,如下图所示，end g会在c被加入队列之前就被marked了，因此无法生成更长的路径。
+      a
+     /  \
+    b    g
+   /
+  c
+ /
+g
 ```python
 import copy
 class Solution:
