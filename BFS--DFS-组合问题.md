@@ -86,3 +86,65 @@ class Solution:
                 stack.pop()
 
 ```
+
+##  常规解法 ##
+```python
+import copy
+class Solution(object):
+    def findLadders(self, beginWord, endWord, wordList):
+        if not dict or not beginWord or not endWord:
+            return []
+        if endWord not in wordList:
+            return []
+        graph = dict()
+        stack = list()
+        results = list()
+        dictionary = set()
+        for i in wordList:
+            dictionary.add(i)
+        self.bfs(beginWord, endWord, dictionary, graph)
+        stack.append(beginWord)
+        level = 1
+        self.dfs(beginWord, endWord, stack, graph, results)
+        return results
+
+    def bfs(self, start, end, dictionary, graph):
+        q = list()
+        q.append(start)
+        marked = set()
+        marked.add(start)
+        while q:
+            nums = len(q)
+            for string in q:
+                marked.add(string)
+            for i in range(nums):
+                string = q.pop()
+                for word in dictionary:
+                    if word not in marked and self.oneLetterChange(string, word) == True:
+                        if None == graph.get(string):
+                            graph[string] = [word]
+                        else:
+                            graph[string].append(word)
+                        if word not in q:
+                            q.insert(0, word)
+
+    def dfs(self, word, end, stack, graph, results):
+        if word == end:
+            results.append(copy.copy(stack))
+            return
+        if None != graph.get(word):
+            for words in graph[word]:
+                stack.append(words)
+                self.dfs(words, end, stack, graph, results)
+                stack.pop()
+
+    def oneLetterChange(self, a, b):
+        count = 0
+        for i in range(len(a)):
+            if a[i] != b[i] and count < 2:
+                count += 1;
+        if count == 1:
+            return True
+        else:
+            return False
+```
