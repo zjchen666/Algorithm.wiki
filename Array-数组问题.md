@@ -26,7 +26,7 @@ class Solution:
             sum += nums[i]
             if sum == 0:
                 return [0,i]
-            if hash.get(sum) == None:
+            if sum in hash:
                 hash[sum] = i
             else:
                 result = [hash[sum]+1, i]
