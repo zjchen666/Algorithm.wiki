@@ -5,7 +5,8 @@ Example
 Given [-3, 1, 2, -3, 4], return [0, 2] or [1, 3].
 ### 思路 ###
    + 常规解法从第一个元素开始遍历直到结尾，依次缩短subarray长度寻找结果。时间复杂度O(n*n),不需要额外空间。
-   + 令 PrefixSum[i] = A[0] + A[1] + ... A[i - 1], PrefixSum[0] = 0 易知构造 PrefixSum 耗费 O(n) 时间和 O(n) 空间 如需计算子数组从下标i到下标j之间的所有数之和 则有 Sum(i~j) = PrefixSum[j + 1] - PrefixSum[i]。
+   + prefix sum 
+ 令 PrefixSum[i] = A[0] + A[1] + ... A[i - 1], PrefixSum[0] = 0 易知构造 PrefixSum 耗费 O(n) 时间和 O(n) 空间 如需计算子数组从下标i到下标j之间的所有数之和 则有 Sum(i~j) = PrefixSum[j + 1] - PrefixSum[i]。
      使用hashtable作为数据结构。注意subarray的起始点是hash[sum]+1 而不是hash[sum]
  
 ```python
@@ -33,4 +34,34 @@ class Solution:
                 break
         return result
 ```
-
+### maximum subarray ###
+   + 使用prefix sum
+   + 注意以下图示的切换时机
+```python
+     /maxSum  
+    /      /maxSum
+ ///minSum/ ///////
+         /
+        /minSum
+```
+```python
+class Solution:
+    """
+    @param: nums: A list of integers
+    @return: A integer indicate the sum of max subarray
+    """
+    def maxSubArray(self, nums):
+        # write your code here
+        if not nums:
+            return 0
+        sum = 0
+        maxSum = nums[0]
+        minSum = 0
+        for i in range(len(nums)):
+            sum += nums[i]
+            if sum - minSum > maxSum:
+                maxSum = sum - minSum
+            if sum < minSum:
+                minSum = sum
+        return maxSum
+```
