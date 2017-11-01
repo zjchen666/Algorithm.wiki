@@ -4,6 +4,7 @@ Example
 Given 1->3->2->null, sort it to 1->2->3->null.
 ### 思路 ###
     + 要求 O(nlgn)的时间复杂度，使用mergeSort，快慢指针找到终点。
+    + 每次二分完成要端成两个链表
 ```python
 """
 Definition of ListNode
