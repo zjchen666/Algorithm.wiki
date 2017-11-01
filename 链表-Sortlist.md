@@ -65,3 +65,53 @@ class Solution:
             head.next = list2
         return dummy.next
 ```
+### QuickSort 解法 ###
+    + 不用midList行么？
+```python
+    def quickSort(self, head):
+        if head == None or head.next == None:
+            return head
+
+        fast = head
+        slow = head
+        while fast.next != None and fast.next.next != None:
+            fast = fast.next.next
+            slow = slow.next
+        mid = slow.next
+
+        dummy = ListNode(0)
+        midDummy = ListNode(0)
+        leftDummy = ListNode(0)
+        rightDummy = ListNode(0)
+        left = leftDummy
+        right = rightDummy
+        midList = midDummy
+        while head != None:
+            if head.val > mid.val:
+                right.next = head
+                right = right.next
+            elif head.val < mid.val:
+                left.next = head
+                left = left.next
+            else:
+                midList.next = head
+                midList = midList.next
+            head = head.next
+        midList.next = None
+        left.next = None
+        right.next = None
+
+        llist = self.quickSort(leftDummy.next)
+        rlist = self.quickSort(rightDummy.next)
+
+        l = dummy
+        l.next = llist
+        while l.next != None:
+            l = l.next
+        l.next = midDummy.next
+        while l.next != None:
+            l = l.next
+        l.next = rlist
+        
+        return dummy.next
+```
