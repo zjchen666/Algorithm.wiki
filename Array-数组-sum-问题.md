@@ -7,7 +7,8 @@ Given [-3, 1, 2, -3, 4], return [0, 2] or [1, 3].
    + 常规解法从第一个元素开始遍历直到结尾，依次缩短subarray长度寻找结果。时间复杂度O(n*n),不需要额外空间。
    + prefix sum 
  令 PrefixSum[i] = A[0] + A[1] + ... A[i - 1], PrefixSum[0] = 0 易知构造 PrefixSum 耗费 O(n) 时间和 O(n) 空间 如需计算子数组从下标i到下标j之间的所有数之和 则有 Sum(i~j) = PrefixSum[j + 1] - PrefixSum[i]。
-     使用hashtable作为数据结构。注意subarray的起始点是hash[sum]+1 而不是hash[sum]
+   + 找出 Sum[i] = Sum[j] 即可。
+   + 使用hashtable作为数据结构。注意subarray的起始点是hash[sum]+1 而不是hash[sum]
  
 ```python
 import copy
