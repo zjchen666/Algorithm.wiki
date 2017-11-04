@@ -66,3 +66,40 @@ class Solution:
                 minSum = sum
         return maxSum
 ```
+### Subarray Sum Closet ###
++ 依然是presum，之后需要排序，找出相邻节点最小差值。
+```python
+import sys
+class Solution:
+    """
+    @param: nums: A list of integers
+    @return: A list of integers includes the index of the first number and the index of the last number
+    """
+    def subarraySumClosest(self, nums):
+        if not nums:
+            return []
+        if len(nums) == 1:
+            return [0,0]
+        # write your code here
+        minVal = sys.maxsize
+        prefixSum = list()
+        hash = {}
+        resuls = []
+        sum = 0
+        for i in range(len(nums)):
+            sum += nums[i]
+            prefixSum.append(sum)
+            if sum in hash:
+                return [hash[sum]+1, i]
+            else:
+                hash[sum] = i
+        prefixSum.sort()
+        for i in range(len(nums)-1):
+            if abs(prefixSum[i+1] - prefixSum[i]) < minVal:
+                minVal = abs(prefixSum[i+1] - prefixSum[i])
+                if hash[prefixSum[i+1]] > hash[prefixSum[i]]:
+                    result = [hash[prefixSum[i]]+1, hash[prefixSum[i+1]]]
+                else:
+                    result = [hash[prefixSum[i+1]]+1, hash[prefixSum[i]]]
+        return result
+```
