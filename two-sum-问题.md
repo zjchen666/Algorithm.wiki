@@ -7,6 +7,9 @@ Return 5.
 7 + 11 < 24
 7 + 15 < 25
 
+### 关键点 ###
+  + 数组必须先排序。
+ 
 ```python
 class Solution:
     """
