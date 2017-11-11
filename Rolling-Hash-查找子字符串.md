@@ -1,3 +1,6 @@
+## 主要思想 ##
+   把字符串转换为hash值，这样把O（M*N）的复杂度转换为O（N）的时间复杂度。
+   关键点为如何产生hash值并rolling
 ```python
 class Solution:
     """
@@ -27,6 +30,7 @@ class Solution:
             return 0
 
         for i in range(n-m):
+            #核心部分
             txt_hash = (txt_hash + 100 - RM*ord(source[i]) % SIZE)
             txt_hash = (txt_hash*R + ord(source[i+m])) % SIZE
             if (txt_hash == pat_hash) and target == source[i+1:i+1+m]:
