@@ -16,4 +16,6 @@
    array[0].append(x)
 ```
 + 所有括号外的运算符都要空格
+```python
    list[i] % list[j]
+```
