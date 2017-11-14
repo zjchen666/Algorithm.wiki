@@ -25,6 +25,7 @@
         self.preorderRecur(root.left, result)
         self.preorderRecur(root.right, result)
 ```
+
 ## In-order ##
 ```python
     def inOrderNonRecur(self, root):
