@@ -60,7 +60,9 @@
         result.append(root.val)
         self.inorderRecur(root.right, result)
 ```
+
 ## Post-Order Recursion ##
+
 ```python
     def postOrderRecur(self, root, result):
         if root == None:
