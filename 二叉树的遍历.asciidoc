@@ -1,4 +1,4 @@
-## pre-order Recursion and Non-recursion
+## Pre-order Recursion and Non-recursion
 ```python
     def preorderNonRecur(self, root):
         # write your code here
@@ -26,7 +26,7 @@
         self.preorderRecur(root.right, result)
 ```
 
-## In-order ##
+## In-order Recursion and Non-Recursion ##
 ```python
     def inOrderNonRecur(self, root):
         # write your code here
@@ -59,3 +59,14 @@
         self.inorderRecur(root.left, result)
         result.append(root.val)
         self.inorderRecur(root.right, result)
+```
+## Post-Order Recursion ##
+```python
+    def postOrderRecur(self, root, result):
+        if root == None:
+            return
+
+        self.inorderRecur(root.left, result)
+        self.inorderRecur(root.right, result)
+        result.append(root.val)
+```
