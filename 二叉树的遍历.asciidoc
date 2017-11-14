@@ -52,23 +52,36 @@
 
         return inorder
 
-    def inorderRecur(self, root, result):
+    def inorderRecur(self, root):
+        if root == None:
+            return []
+        self.inorder = []
+        self.traverse(root)
+        return self.inorder
+
+    def traverse(self, root):
         if root == None:
             return
-
-        self.inorderRecur(root.left, result)
-        result.append(root.val)
-        self.inorderRecur(root.right, result)
+        self.traverse(root.left)
+        self.postorder.append(root.val)
+        self.traverse(root.right)
 ```
 
 ## Post-Order Recursion ##
 
 ```python
-    def postOrderRecur(self, root, result):
+    def postorderRecur(self, root):
+        # write your code here
+        self.postorder = []
+        if root == None:
+            return []
+        self.traverse(root)
+        return self.postorder
+    
+    def traverse(self, root):
         if root == None:
             return
-
-        self.inorderRecur(root.left, result)
-        self.inorderRecur(root.right, result)
-        result.append(root.val)
+        self.traverse(root.left)
+        self.traverse(root.right)
+        self.postorder.append(root.val)
 ```
