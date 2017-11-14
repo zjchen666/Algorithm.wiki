@@ -63,7 +63,7 @@
         if root == None:
             return
         self.traverse(root.left)
-        self.postorder.append(root.val)
+        self.inorder.append(root.val)
         self.traverse(root.right)
 ```
 
