@@ -3,18 +3,20 @@
     def preorderNonRecur(self, root):
         # write your code here
         stack = [root]
-        array = []
+        preorder = []
 
         if root is None:
-            return array
+            return preorder
+
         while stack:
             node = stack.pop()
-            array.append(node.val)
-            if (node.right is not None):
+            preorder.append(node.val)
+            if node.right is not None:
                 stack.append(node.right)
-            if (node.left is not None):
+            if node.left is not None:
                 stack.append(node.left)
-        return array
+
+        return preorder
     
     def preorderRecur(self, root, result):
         if root == None:
@@ -23,3 +25,36 @@
         self.preorderRecur(root.left, result)
         self.preorderRecur(root.right, result)
 ```
+## In-order ##
+```python
+    def inOrderNonRecur(self, root):
+        # write your code here
+        stack = []
+        inorder = []
+        node = root
+
+        if node is None:
+            return inorder
+
+        while node != None:
+            stack.append(node)
+            node = node.left
+
+        while stack:
+            node = stack.pop()
+            inorder.append(node.val)
+            if node.right is not None:
+                node = node.right
+                while node != None:
+                    stack.append(node)
+                    node = node.left
+
+        return inorder
+
+    def inorderRecur(self, root, result):
+        if root == None:
+            return
+
+        self.inorderRecur(root.left, result)
+        result.append(root.val)
+        self.inorderRecur(root.right, result)
