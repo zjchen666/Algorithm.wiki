@@ -17,13 +17,20 @@
                 stack.append(node.left)
 
         return preorder
-    
-    def preorderRecur(self, root, result):
+        
+    def preorderRecur(self, root):
+        if not root:
+            return []
+        self.preorder = []
+        self.traverse(root)
+        return self.preorder
+
+    def traverse(self, root):
         if root == None:
             return
-        result.append(root.val)
-        self.preorderRecur(root.left, result)
-        self.preorderRecur(root.right, result)
+        self.preorder.append(root.val)
+        self.traverse(root.left)
+        self.traverse(root.right)
 ```
 
 ## In-order Recursion and Non-Recursion ##
@@ -53,7 +60,7 @@
         return inorder
 
     def inorderRecur(self, root):
-        if root == None:
+        if not root:
             return []
         self.inorder = []
         self.traverse(root)
@@ -73,7 +80,7 @@
     def postorderRecur(self, root):
         # write your code here
         self.postorder = []
-        if root == None:
+        if not root:
             return []
         self.traverse(root)
         return self.postorder
