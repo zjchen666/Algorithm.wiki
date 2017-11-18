@@ -25,9 +25,12 @@ void dfs()//参数用来表示状态
 }
 ```
 ## DFS Graph 搜素 ##
-   + 遍历图 （BFS 也可以）
-   + 寻找路径。
-   + 判断是否联通。 union find 也可以。
+   + 遍历图 （BFS）
+   + 寻找路径。(BFS)
+   + 判断是否联通。 (union find)
+   + 找寻所有联通分量。(union find)
+   + 检测环
+   + 双色问题
 ```python
    def graph_search(self, node):
        marked = set()
