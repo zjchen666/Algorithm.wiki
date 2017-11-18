@@ -24,3 +24,18 @@ void dfs()//参数用来表示状态
     }
 }
 ```
+## DFS Graph 搜素 ##
+   + 遍历图 （BFS 也可以）
+   + 寻找路径。
+   + 判断是否联通。 union find 也可以。
+```python
+   def graph_search(self, node):
+       marked = set()
+       dfs(node, marked)
+
+   def dfs(self, node, marked):
+       marked.add(root)
+       for w in node.neighbors:
+           if w not in marked:
+               dfs(w, marked)
+```
