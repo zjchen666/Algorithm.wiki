@@ -3,6 +3,10 @@
 + hash table 取value的操作：hash.get(key)
 + 二维数组预定义：
 ```python
+matrix = [[0 for i in range(3)] for i in range(3)]
+```
+以下是错误的
+```python
 >>> a = [[1]] * 5
 >>> a
 [[1], [1], [1], [1], [1]]
