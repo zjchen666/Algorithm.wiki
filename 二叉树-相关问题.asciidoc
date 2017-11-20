@@ -1,3 +1,12 @@
+## 主要知识点 ##
+   + Merge Sort
+   + Quick Sort
+   + 理解 DFS, traverse and divide-conquer。 traverse and divide-conquer 都属于 DFS。
+     traverse 传参数， divide-conquer 返回值。
+   + 二叉树的递归与非递归遍历。
+   + 平衡二叉树
+    
+## 遍历 ##
 ## Pre-order Recursion and Non-recursion
 ```python
     def preorderNonRecur(self, root):
