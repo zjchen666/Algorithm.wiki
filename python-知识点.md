@@ -24,7 +24,8 @@ matrix = [[0 for i in range(3)] for i in range(3)]
 ```python
    list[i] % list[j]
 ```
-+ 赋值， shallow copy 和 deep copy
++ 赋值， shallow copy 和 deep copy。
+```python
   a = [1,2,3]
   b = a #改变a， b的值会跟着变，因为它们指向同一个对象
   b = copy.copy(a)  #改变a， b不变， copy会生成一个新的对象
@@ -34,3 +35,4 @@ matrix = [[0 for i in range(3)] for i in range(3)]
   a = [[1,2,3], [1,2,3]]
   b = copy.copy(a) #改变a[i]， b跟着变， copy会生成一个新的对象，inner object和a是一样的
   b = copy.deepcopy(a) #改变a[i]， b不变， deepcopy 会复制所有的的对象
+```
