@@ -36,3 +36,8 @@ matrix = [[0 for i in range(3)] for i in range(3)]
   b = copy.copy(a) #改变a[i]， b跟着变， copy会生成一个新的对象，inner object和a是一样的
   b = copy.deepcopy(a) #改变a[i]， b不变， deepcopy 会复制所有的的对象
 ```
++ Set
+  set(str) 是取string 不重复的字符。
+  set([str]) 是将一个字符串加到set里
+  set(a)
+  set(['a', 'c', 'b'])
