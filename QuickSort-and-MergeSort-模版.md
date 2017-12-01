@@ -75,7 +75,8 @@ class Solution:
             
         if k - 1 >= i:
             self.quickSelect(k, nums, i, end)
-            
+        # case 1: [j][k][i]
+        # case 2: [j][i] 
         if k - 1 < i and k - 1 > j:
             self.result = nums[k-1]
             return
