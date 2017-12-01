@@ -13,7 +13,7 @@ class Solution:
             return
         
         left, right = start, end
-        # key point 1: pivot is the value, not the index
+        # key point 1: pivot is the value, not the index, as A[pivot] value will be CHANGED!!!
         pivot = A[(start + end) / 2]
 
         # key point 2: every time you compare left & right, it should be 
