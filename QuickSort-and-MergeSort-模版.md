@@ -34,3 +34,49 @@ class Solution:
         self.quickSort(A, start, right)
         self.quickSort(A, left, end)
 ```
+## Quick Select ###
+   + 用途： 数组中求第K大，第K小的数。
+```python
+class Solution:
+    """
+    @param: k: An integer
+    @param: nums: An integer array
+    @return: kth smallest element
+    """
+    def kthSmallest(self, k, nums):
+        # write your code here
+        start = 0
+        end = len(nums) - 1
+        self.result = 0
+        self.quickSelect(k, nums, start, end)
+        return self.result
+        
+    def quickSelect(self, k, nums, start, end):
+        # write your code here
+        if start == end:
+            self.result = nums[start]
+            return
+            
+        i = start
+        j = end
+        pivot = nums[i + (j - i)/2]
+        
+        while i <= j:
+            while i <= j and nums[j] > pivot:
+                j -= 1
+            while i <= j and nums[i] < pivot:
+                i += 1
+            if i <= j:
+                nums[i], nums[j] = nums[j], nums[i]
+                i += 1
+                j -= 1
+        if k - 1 <= j: 
+            self.quickSelect(k, nums, start, j)
+            
+        if k - 1 >= i:
+            self.quickSelect(k, nums, i, end)
+            
+        if k - 1 < i and k - 1 > j:
+            self.result = nums[k-1]
+            return
+```
