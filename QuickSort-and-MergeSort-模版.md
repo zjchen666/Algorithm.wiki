@@ -83,7 +83,7 @@ class Solution:
 ```
 ## MergeSort ##
 ```python
-    def mergeSort(self, A, start, end, aux):
+            def mergeSort(self, A, start, end, aux):
 		if start == end:
 			return
 		mid = start + (end - start)/2
