@@ -152,12 +152,11 @@ class Solution:
         min_prefix = 0
         sum = [0 for i in range(len(nums))]
         sum[0] = nums[0]
+
         for i in range(1, len(nums)):
             sum[i] = sum[i-1] + nums[i]
-            print i, sum[i]
             if i >= k:
                 min_prefix = min(min_prefix, sum[i-k])
-            if i >= k:
                 result = max(sum[i] - min_prefix, result)
 
         return result
