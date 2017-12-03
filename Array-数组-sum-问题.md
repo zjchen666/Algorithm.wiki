@@ -103,3 +103,62 @@ class Solution:
                     result = [hash[prefixSum[i+1]]+1, hash[prefixSum[i]]]
         return result
 ```
+## Maximun Subarray ###
+### 解法 ###
+   1. presum 之后 brutal force 循环会超时。
+   2. presum 之后 one pass，只需要记住i - k之前的最小sum即可。
+
+Given an integer arrays, find a contiguous subarray which has the largest sum and length should be greater or equal to given length k.
+Return the largest sum, return 0 if there are fewer than k elements in the array.
+Notice
+Ensure that the result is an integer type.
+Example
+Given the array [-2,2,-3,4,-1,2,1,-5,3] and k = 5, the contiguous subarray [2,-3,4,-1,2,1] has the largest sum = 5.
+
+```python
+class Solution:
+    """
+    @param: nums: an array of integer
+    @param: k: an integer
+    @return: the largest sum
+    """
+    def maxSubarray3(self, nums, k):
+        # write your code here
+        if not nums or k > len(nums):
+            return 0
+        
+        for i in range(1,len(nums)):
+            nums[i] = nums[i] + nums[i-1]
+            
+        largest_sum = nums[k-1]
+        # O(N*N) TLE
+        for j in range(k, len(nums)+1):
+            if nums[j-1] > largest_sum:
+                largest_sum = nums[j-1]
+            for i in range(j, len(nums)):
+                if nums[i] - nums[i-j] > largest_sum:
+                    largest_sum = nums[i] - nums[i-j]
+        return largest_sum
+    
+    def maxSubarray4(self, nums, k):
+        # write your code here
+        if not nums or k > len(nums):
+            return 0
+            
+        result = 0
+        for i in range(0, k):
+            result += nums[i]
+            
+        min_prefix = 0
+        sum = [0 for i in range(len(nums))]
+        sum[0] = nums[0]
+        for i in range(1, len(nums)):
+            sum[i] = sum[i-1] + nums[i]
+            print i, sum[i]
+            if i >= k:
+                min_prefix = min(min_prefix, sum[i-k])
+            if i >= k:
+                result = max(sum[i] - min_prefix, result)
+
+        return result
+```
