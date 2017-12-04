@@ -6,9 +6,9 @@ Given [-3, 1, 2, -3, 4], return [0, 2] or [1, 3].
 ### 思路 ###
    + 常规解法从第一个元素开始遍历直到结尾，依次缩短subarray长度寻找结果。时间复杂度O(n*n),不需要额外空间。
    + prefix sum 
- 令 PrefixSum[i] = A[0] + A[1] + ... A[i - 1], PrefixSum[0] = 0 易知构造 PrefixSum 耗费 O(n) 时间和 O(n) 空间 如需计算子数组从下标i到下标j之间的所有数之和 则有 Sum(i~j) = PrefixSum[j + 1] - PrefixSum[i]。
+ 令 PrefixSum[i] = nums[0] + nums[1] + ... nums[i], PrefixSum[0] = nums[0] 易知构造 PrefixSum 耗费 O(n) 时间和 O(n) 空间 如需计算子数组从下标i到下标j之间的所有数之和 则有 Sum(i~j) = PrefixSum[j] - PrefixSum[i-1]。
    + 找出 Sum[i] = Sum[j] 即可。
-   + 使用hashtable作为数据结构。注意subarray的起始点是hash[sum]+1 而不是hash[sum]
+   + 需要排序的话，使用hashtable作为数据结构存储index和presum的mapping。注意subarray的起始点是hash[sum]+1 而不是hash[sum]
  
 ```python
 import copy
@@ -35,16 +35,9 @@ class Solution:
                 break
         return result
 ```
-### maximum subarray ###
-   + 使用prefix sum
-   + 注意以下图示的切换时机
-```python
-     /maxSum  
-    /      /maxSum
- ///minSum/ ///////
-         /
-        /minSum
-```
+### Maximum Subarray ###
+   + 使用以下模版
+
 ```python
 class Solution:
     """
@@ -55,16 +48,14 @@ class Solution:
         # write your code here
         if not nums:
             return 0
-        sum = 0
-        maxSum = nums[0]
-        minSum = 0
-        for i in range(len(nums)):
-            sum += nums[i]
-            if sum - minSum > maxSum:
-                maxSum = sum - minSum
-            if sum < minSum:
-                minSum = sum
-        return maxSum
+            
+        max_sum = nums[0]
+        min_prefix = 0
+        for i in range(1, len(nums)):
+            nums[i] += nums[i-1]
+            min_prefix = min(min_prefix, nums[i-1])
+            max_sum = max(max_sum, nums[i] - min_prefix)
+        return max_sum
 ```
 ### Subarray Sum Closet ###
 + 依然是presum，之后需要排序，找出相邻节点最小差值。
