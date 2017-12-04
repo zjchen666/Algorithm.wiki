@@ -94,7 +94,7 @@ class Solution:
                     result = [hash[prefixSum[i+1]]+1, hash[prefixSum[i]]]
         return result
 ```
-## Maximun Subarray ###
+## Maximun Subarray 2 ##
 ### 解法 ###
    1. presum 之后 brutal force 循环会超时。
    2. presum 之后 one pass，只需要记住i - k之前的最小sum即可。
