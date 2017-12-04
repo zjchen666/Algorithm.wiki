@@ -36,7 +36,7 @@ class Solution:
         return result
 ```
 ### Maximum Subarray ###
-   + 使用以下模版
+   + 使用以下模版, 注意min_prefix = 0而不是nums[0]，因为全为正数的话，最大sum是与0之差。
 
 ```python
 class Solution:
