@@ -6,6 +6,19 @@
             p = id[p]
         return p
 
+    def find(self, p, id):
+        #find root
+        q = p
+        while q != id[q]:
+            q = id[q]
+        root = q
+
+        #compress path
+        while p != id[p]:
+            p = id[p]
+            id[p] = root
+        return p
+
     def union(self, p, q, id, result):
         pRoot = self.find(p, id)
         qRoot = self.find(q, id)
