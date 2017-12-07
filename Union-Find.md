@@ -28,4 +28,5 @@
             return 
         else:
             id[pRoot] = qRoot
+        count -= 1 #求联通分量数目
 ```
