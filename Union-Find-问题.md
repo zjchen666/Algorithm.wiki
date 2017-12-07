@@ -6,7 +6,7 @@
     def find(self, p, id):
         while p != id[p]:
             p = id[p]
-        return p
+        return p #return 很重要
 
     def compressFind(self, p, id):
         #find root
