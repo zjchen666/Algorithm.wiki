@@ -1,5 +1,7 @@
 ## Union Find ##
 ### 模版 ###
+   + 使用 count 计算总的联通分量。
+   + 二维矩阵 id数组 的长度为 M*N
 ```python
     def find(self, p, id):
         while p != id[p]:
