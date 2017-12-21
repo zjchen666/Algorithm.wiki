@@ -1,8 +1,8 @@
 ### XOR ###
  -  如果 a^b = c 则 a = b^c, 不用临时变量交换两个变量的值，a = a^b, b = a^b, a = a^b
  -  n^(n - 1) 可以除掉n最左边的 1
- -  n^n = 0
- -  bit reverse, 和 1 异或可以把每一位取反。 0b0101 ^ 0b1111 = 0b1010
+ -  n^n = 0, n^0 = n
+ -  n^1s = ~n, n^(~n) = 1s. bit reverse, 和 1 异或可以把每一位取反。 0b0101 ^ 0b1111 = 0b1010
  
 Maximum XOR of Two Numbers in an Array
 Given a non-empty array of numbers, a0, a1, a2, … , an-1, where 0 ≤ ai < 231.
