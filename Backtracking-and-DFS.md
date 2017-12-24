@@ -67,21 +67,3 @@ class Solution(object):
             result.append("".join(row))
         results.append(result)
 ```
-## DFS Graph 搜素 ##
-   + 遍历图 （BFS）
-   + 寻找路径。(BFS)
-   + 判断是否联通。 (union find)
-   + 找寻所有联通分量。(union find)
-   + 检测环
-   + 双色问题
-```python
-   def graph_search(self, node):
-       marked = set()
-       dfs(node, marked)
-
-   def dfs(self, node, marked):
-       marked.add(root)
-       for w in node.neighbors:
-           if w not in marked:
-               dfs(w, marked)
-```
