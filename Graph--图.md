@@ -28,6 +28,10 @@
   + on_stack判断， 是w而不是v。
   + 输入是边的话如何创建图，数据结构：list + set。
 
+## topological sort ##
+  + BFS. 从indegree 为0的vertex开始。
+  + DFS 逆后序输出结果即可。
+
 ```python
 class Solution(object):
     def canFinish(self, numCourses, prerequisites):
