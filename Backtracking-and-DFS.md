@@ -1,3 +1,5 @@
+## 模版 ##
+
 ```python
 void dfs()//参数用来表示状态
 {
@@ -23,6 +25,47 @@ void dfs()//参数用来表示状态
         }
     }
 }
+```
+
+## 二维数组backtracking按行搜索 ##
+N-Queen 问题
+```python
+class Solution(object):
+    def solveNQueens(self, n):
+        """
+        :type n: int
+        :rtype: List[List[str]]
+        """
+        results = []
+        column = [0 for i in range(n)]
+        
+        self.place(0, column, n, results)
+        return results
+        
+    def place(self, row, column, n, results):
+        if row == n:
+            #print column
+            self.output(n, column, results)
+            return
+            
+        for i in range(n):
+            column[row] = i
+            if True == self.validate(row, column):
+                self.place(row+1, column, n, results)
+
+    def validate(self, row, column):
+        for i in range(row):
+            if (column[i] == column[row]) or (abs(column[i] - column[row]) == abs(i - row)):
+                return False
+        return True
+    
+    def output(self, n, column, results):
+        result = []
+        for i in range(n):
+            row = ["." for j in range(n)]
+            row[column[i]] = "Q"
+            result.append("".join(row))
+        results.append(result)
 ```
 ## DFS Graph 搜素 ##
    + 遍历图 （BFS）
