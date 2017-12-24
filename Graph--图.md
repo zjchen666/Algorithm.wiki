@@ -1,3 +1,28 @@
+## 主要算法 ##
+   + DFS, BFS, Union Find 
+   + 遍历图 （BFS/DFS）
+   + 寻找最短路径。(BFS)
+   + 判断是否联通。 (union find)
+   + 找寻所有联通分量。(union find)
+   + 检测环 (DFS)
+   + 双色问题
+
+### DFS search 模版 ###
+```python
+   def graph_search(self, node):
+       marked = set()
+       dfs(node, marked)
+
+   def dfs(self, node, marked):
+       marked.add(root)
+       for w in node.neighbors:
+           if w not in marked:
+               dfs(w, marked)
+```
+# 无向图 #
+ place holder
+
+# 有向图 #
 ## 判断 Has Circle ##
   + marked判断 不要漏掉。
   + on_stack判断， 是w而不是v。
